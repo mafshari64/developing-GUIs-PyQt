@@ -1,25 +1,69 @@
-### Script for emulating 0MQ data stream 
+Here is a complete single README file content formatted for GitHub, combining all your STXM Live Viewer project details in one cohesive document:
 
-### Description
-Simulates (random) data and metadata stream from data acquisition software and the detector.
+```markdown
+# STXM Live Viewer
 
-Metadata is published at localhost (127.0.0.1), port 50001 as s json-serialized dictionary.
-Structure of metadata is represented by dataclass ScanMD.
+A real-time **STXM (Scanning Transmission X-ray Microscopy)** viewer written in Python.  
+It visualizes live detector frames and reconstructed STXM images from a ZMQ data stream.
 
-Data is published at localhost, port 50002 as a numpy array accompanied by metadata. 
-Shape of the generated frames is passed as a parameter when instantiating publisher class
-(at the bottom of the script). 
+---
 
-### Requirements
-The script was tested in the python 3.10.18 environment with following packages installed:
+## Features
+
+- Live display of detector frames and reconstructed STXM images.
+- Supports dynamic scan metadata (grid size, exposure time).
+- Simple GUI using PyQt5 and pyqtgraph.
+- Export images directly from the GUI.
+- Basic image normalization operations (divide, subtract).
+
+---
+
+## Requirements
+
+- Python 3.10+
+- PyQt5
+- pyqtgraph
+- numpy
+- pyzmq
+- numba (optional, for fast frame generation in emulator)
+
+Install dependencies with:
 
 ```
-numba==0.62.1
-numpy==2.2.6
-pyzmq==27.1.0
+pip install PyQt5 pyqtgraph numpy pyzmq numba
 ```
 
-### Usage
-In your python environment, run:
+---
 
-`python emulate_data_stream.py`n
+## Usage
+
+### 1. Publisher Emulator (for testing)
+
+Simulates live STXM data stream with random metadata and frames.
+
+Run it using:
+
+```
+python PublisherEmulator.py
+```
+
+- Generates scan metadata including `x_num`, `y_num`, `exposure_time_s`.
+- Creates random detector frames.
+- Sends metadata on `tcp://127.0.0.1:50001`
+- Sends frames on `tcp://127.0.0.1:50002`
+
+Supports detector sizes from 200×200 to 4000×4000 pixels.
+
+### 2. Live Viewer
+
+Displays live data using a GUI.
+
+Run it using:
+
+```
+python live_viewer.py
+```
+
+- Left panel: Live detector frames.
+- Right panel: Reconstructed STXM images from frame sums.
+- Waits for metadata before updating images; larger grids may take a few frames to appear.
